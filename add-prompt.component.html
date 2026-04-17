@@ -1,0 +1,50 @@
+<div class="page">
+  <div class="container">
+    <div class="form-wrapper animate-in">
+      <div class="form-header">
+        <p class="page-label">// NEW PROMPT</p>
+        <h1 class="page-title">Add to Library</h1>
+        <p class="page-sub">Fill in the fields below to store a new AI image generation prompt.</p>
+      </div>
+      <form class="prompt-form" (ngSubmit)="onSubmit()" novalidate>
+        <div class="field" [class.field--error]="isFieldInvalid('title')">
+          <label class="field-label" for="title">Title</label>
+          <input id="title" type="text" class="field-input" placeholder="e.g. Cyberpunk City at Night" [formControl]="title"/>
+          <p class="field-hint" *ngIf="!isFieldInvalid('title')">Min 3 characters.</p>
+          <p class="field-error" *ngIf="isFieldInvalid('title')">{{ getTitleError() }}</p>
+        </div>
+        <div class="field" [class.field--error]="isFieldInvalid('content')">
+          <label class="field-label" for="content">Prompt Content</label>
+          <textarea id="content" class="field-input field-textarea" placeholder="Describe the AI image generation prompt in detail..." rows="6" [formControl]="content"></textarea>
+          <div class="field-footer">
+            <p class="field-error" *ngIf="isFieldInvalid('content')">{{ getContentError() }}</p>
+            <p class="field-hint" *ngIf="!isFieldInvalid('content')">Min 20 characters.</p>
+            <span class="char-count" [class.char-count--ok]="content.value.length >= 20">{{ content.value.length }} chars</span>
+          </div>
+        </div>
+        <div class="field" [class.field--error]="isFieldInvalid('complexity')">
+          <label class="field-label" for="complexity">
+            Complexity
+            <span class="complexity-badge badge" [class.badge-low]="complexity.value <= 3" [class.badge-mid]="complexity.value > 3 && complexity.value <= 6" [class.badge-high]="complexity.value > 6">
+              {{ getComplexityLabel(complexity.value) }} · {{ complexity.value }}/10
+            </span>
+          </label>
+          <input id="complexity" type="range" class="complexity-slider" min="1" max="10" step="1" [formControl]="complexity"/>
+          <div class="slider-ticks">
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+            <span>6</span><span>7</span><span>8</span><span>9</span><span>10</span>
+          </div>
+          <p class="field-error" *ngIf="isFieldInvalid('complexity')">{{ getComplexityError() }}</p>
+        </div>
+        <div class="submit-error" *ngIf="submitError"><span>⚠</span> {{ submitError }}</div>
+        <div class="form-actions">
+          <a routerLink="/prompts" class="btn btn-ghost">Cancel</a>
+          <button type="submit" class="btn btn-primary" [disabled]="submitting">
+            <span *ngIf="!submitting">Save Prompt</span>
+            <span *ngIf="submitting">Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

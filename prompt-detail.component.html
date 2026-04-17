@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="container">
+    <button class="btn btn-ghost back-btn animate-in" (click)="goBack()">← Back to Library</button>
+    <div *ngIf="loading" class="state-block">
+      <div class="spinner"></div>
+      <p class="state-text">Loading prompt...</p>
+    </div>
+    <div *ngIf="error" class="state-block animate-in">
+      <span class="state-icon">⚠</span>
+      <p class="state-text error-text">{{ error }}</p>
+    </div>
+    <div *ngIf="!loading && !error && prompt" class="detail-layout animate-in">
+      <div class="detail-card">
+        <div class="detail-header">
+          <div class="detail-meta">
+            <span class="badge" [ngClass]="getComplexityClass(prompt.complexity)">{{ getComplexityLabel(prompt.complexity) }}</span>
+            <span class="meta-date">{{ formatDate(prompt.created_at) }}</span>
+          </div>
+          <h1 class="detail-title">{{ prompt.title }}</h1>
+        </div>
+        <div class="content-block">
+          <p class="content-label">// PROMPT CONTENT</p>
+          <p class="content-text">{{ prompt.content }}</p>
+        </div>
+      </div>
+      <div class="stats-col">
+        <div class="stat-card views-card">
+          <p class="stat-label">TOTAL VIEWS</p>
+          <p class="stat-value views-value">{{ prompt.view_count }}</p>
+          <p class="stat-hint">Powered by Redis · Live count</p>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">COMPLEXITY</p>
+          <div class="complexity-display">
+            <span class="complexity-number">{{ prompt.complexity }}</span>
+            <span class="complexity-max">/10</span>
+          </div>
+          <div class="complexity-bar-bg">
+            <div class="complexity-bar-fill" [ngClass]="getComplexityClass(prompt.complexity)" [style.width]="getComplexityWidth(prompt.complexity)"></div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <p class="stat-label">PROMPT ID</p>
+          <p class="id-value">#{{ prompt.id }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
